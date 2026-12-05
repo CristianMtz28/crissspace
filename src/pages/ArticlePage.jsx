@@ -7,9 +7,12 @@ import YouTubeCover from '../components/posts/YouTubeCover';
 import { Link } from 'react-router-dom';
 import { categories as categoryList } from '../data/categories';
 import { slugify } from '../utils/slugify';
+import { useState } from 'react';
+import ContentWarning from '../components/posts/ContentWarning';
 
 function ArticlePage() {
     const { slug } = useParams();
+    const [revealedSlug, setRevealedSlug] = useState(null);
 
     const post = posts.find(
         (post) => post.type === 'article' && post.slug === slug
@@ -19,14 +22,23 @@ function ArticlePage() {
         return <h1>Artículo no encontrado</h1>;
     }
 
+    const isContentHidden =
+    Boolean(post.contentWarning?.enabled) &&
+    revealedSlug !== slug;
+
     /*Bloque que renderiza las imagenes */
     const hasCover = Boolean(
-        post.cover?.src && post.cover?.showInArticle
+        !isContentHidden &&
+        post.cover?.src &&
+        post.cover?.showInArticle
     );
 
     const hasLabels =
-    Boolean(post.categories?.length) ||
-    Boolean(post.tags?.length);
+    !isContentHidden &&
+    (
+        Boolean(post.categories?.length) ||
+        Boolean(post.tags?.length)
+    );
 
 
     return (
@@ -76,12 +88,18 @@ function ArticlePage() {
                     </p>
                 </header>
 
-                <div className="font-body mt-8 whitespace-pre-wrap text-base leading-relaxed text-gray-800 dark:text-gray-200">
-                    {post.content
-                        .split('\n')
-                        .map((line) => line.trim())
-                        .join('\n')}
-                </div>
+                {isContentHidden ? (
+                    <div className="mt-8 rounded-lg border border-gray-200 bg-gray-50 dark:border-[#39372F] dark:bg-[#151615]">
+                        <ContentWarning
+                            warning={post.contentWarning}
+                            onReveal={() => setRevealedSlug(slug)}
+                        />
+                    </div>
+                ) : (
+                    <div className="font-body mt-8 whitespace-pre-wrap text-base leading-relaxed text-gray-800 dark:text-gray-200">
+                        {post.content.split('\n').map((line) => line.trim()).join('\n')}
+                    </div>
+                )}
 
                 {hasLabels && (
                     <footer className="mt-8 border-t border-gray-200 pt-6 dark:border-[#39372F]">
@@ -142,6 +160,18 @@ function ArticlePage() {
                         </div>
 
                     </footer>
+                )}
+
+                {post.contentWarning?.enabled && !isContentHidden && (
+                    <div className="mt-6 flex justify-end">
+                        <button
+                            type="button"
+                            onClick={() => setRevealedSlug(null)}
+                            className="cursor-pointer text-xs text-gray-500 transition-colors duration-200 hover:text-[#8B6A32] dark:text-[#AAA9A3] dark:hover:text-[#DDBC7C]"
+                        >
+                            Ocultar contenido
+                        </button>
+                    </div>
                 )}
 
             </div>

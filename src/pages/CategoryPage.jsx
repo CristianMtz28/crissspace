@@ -9,7 +9,7 @@ function CategoryPage({ category }) {
         (post) => post.categories?.includes(category)
     );
 
-    return <PostFeed posts={filteredPosts} showCategories={false} />;
+    return <PostFeed posts={filteredPosts} showCategories={true} />;
 }
 
 export default CategoryPage;

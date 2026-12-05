@@ -162,45 +162,55 @@ function PostCard({
                 
                 
                 {hasLabels && (
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                        {showCategories && categories.map((category) => {
-                            const categoryData = categoryList.find(
-                                (item) => item.name === category
-                            );
+                    <div className="mt-3 flex flex-col gap-2">
 
-                            const categoryClass = `rounded-full px-3 py-1 text-xs font-medium ${
-                                categoryData?.colorClass ??
-                                'bg-[#F5EFE3] text-[#8B6A32] dark:bg-[#29271F] dark:text-[#DDBC7C]'
-                            }`;
+                        {showCategories && categories.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                {categories.map((category) => {
+                                    const categoryData = categoryList.find(
+                                        (item) => item.name === category
+                                    );
 
-                            if (!categoryData) {
-                                return (
-                                    <span key={category} className={categoryClass}>
-                                        {category}
-                                    </span>
-                                );
-                            }
+                                    const categoryClass = `rounded-full px-3 py-1 text-xs font-medium ${
+                                        categoryData?.colorClass ??
+                                        'bg-[#F5EFE3] text-[#8B6A32] dark:bg-[#29271F] dark:text-[#DDBC7C]'
+                                    }`;
 
-                            return (
-                                <Link
-                                    key={category}
-                                    to={categoryData.path}
-                                    className={`relative z-20 ${categoryClass} transition-opacity duration-200 hover:opacity-70`}
-                                >
-                                    {category}
-                                </Link>
-                            );
-                        })}
+                                    if (!categoryData) {
+                                        return (
+                                            <span key={category} className={categoryClass}>
+                                                {category}
+                                            </span>
+                                        );
+                                    }
 
-                        {tags.map((tag) => (
-                            <Link
-                                key={`tag-${tag}`}
-                                to={`/tag/${slugify(tag)}`}
-                                className="relative z-20 text-xs text-gray-500 transition-colors duration-200 hover:text-[#8B6A32] dark:text-[#AAA9A3] dark:hover:text-[#DDBC7C]"
-                            >
-                                #{tag.replace(/\s+/g, '')}
-                            </Link>
-                        ))}
+                                    return (
+                                        <Link
+                                            key={category}
+                                            to={categoryData.path}
+                                            className={`relative z-20 ${categoryClass} transition-opacity duration-200 hover:opacity-70`}
+                                        >
+                                            {category}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        )}
+
+                        {tags.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-2">
+                                {tags.map((tag) => (
+                                    <Link
+                                        key={`tag-${tag}`}
+                                        to={`/tag/${slugify(tag)}`}
+                                        className="relative z-20 text-xs text-gray-500 transition-colors duration-200 hover:text-[#8B6A32] dark:text-[#AAA9A3] dark:hover:text-[#DDBC7C]"
+                                    >
+                                        #{tag.replace(/\s+/g, '')}
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+
                     </div>
                 )}
 

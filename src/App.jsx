@@ -42,7 +42,7 @@ function App() {
                 <Route path="/wishlist" element={<WishlistPage />} />
                 <Route path="/tag/:tag" element={<TagPage />} />
                 
-                /*Rutas de la sección de 'Temas' */
+                {/*Rutas de la sección de 'Temas' */}
                 <Route
                     path="/cine-series"
                     element={<CategoryPage category="Cine y series" />}
