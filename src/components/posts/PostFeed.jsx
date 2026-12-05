@@ -13,6 +13,7 @@ function PostFeed({ posts, showCategories = true }) {
             {sortedPosts.map((post) => (
                 <PostCard
                     key={post.id}
+                    postId={post.id}
                     type={post.type}
                     title={post.title}
                     slug={post.slug}

@@ -2,10 +2,11 @@ import { Link } from 'react-router-dom';
 import { categories as categoryList } from '../../data/categories';
 import { slugify } from '../../utils/slugify';
 import YouTubeCover from './YouTubeCover';
-import { useState } from 'react';
+import useContentWarning from '../../hooks/useContentWarning';
 import ContentWarning from './ContentWarning';
 
 function PostCard({
+    postId,
     title,
     content,
     slug,
@@ -19,10 +20,10 @@ function PostCard({
     contentWarning = null,
 }) {
 
-    const [isRevealed, setIsRevealed] = useState(false);
+    const { isRevealed, revealPost, hidePost } = useContentWarning();
 
     const isContentHidden =
-        Boolean(contentWarning?.enabled) && !isRevealed;
+        Boolean(contentWarning?.enabled) && !isRevealed(postId);
 
     const hasCover = Boolean(cover?.src && cover?.showInFeed);
 
@@ -54,7 +55,7 @@ function PostCard({
                     >
                         <ContentWarning
                             warning={contentWarning}
-                            onReveal={() => setIsRevealed(true)}
+                            onReveal={() => revealPost(postId)}
                         />
                     </div>
 
@@ -220,10 +221,10 @@ function PostCard({
                         {date} · {time}
                     </p>
 
-                    {contentWarning?.enabled && isRevealed && (
+                    {contentWarning?.enabled && isRevealed(postId) && (
                         <button
                             type="button"
-                            onClick={() => setIsRevealed(false)}
+                            onClick={() => hidePost(postId)}
                             className="relative z-20 cursor-pointer text-xs text-gray-500 transition-colors duration-200 hover:text-[#8B6A32] dark:text-[#AAA9A3] dark:hover:text-[#DDBC7C]"
                         >
                             Ocultar contenido

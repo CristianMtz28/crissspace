@@ -7,12 +7,11 @@ import YouTubeCover from '../components/posts/YouTubeCover';
 import { Link } from 'react-router-dom';
 import { categories as categoryList } from '../data/categories';
 import { slugify } from '../utils/slugify';
-import { useState } from 'react';
+import useContentWarning from '../hooks/useContentWarning';
 import ContentWarning from '../components/posts/ContentWarning';
 
 function ArticlePage() {
     const { slug } = useParams();
-    const [revealedSlug, setRevealedSlug] = useState(null);
 
     const post = posts.find(
         (post) => post.type === 'article' && post.slug === slug
@@ -22,9 +21,15 @@ function ArticlePage() {
         return <h1>Artículo no encontrado</h1>;
     }
 
+    return <ArticleContent key={slug} post={post} />;
+}
+
+function ArticleContent({ post }) {
+    const { isRevealed, revealPost, hidePost } = useContentWarning();
+
     const isContentHidden =
-    Boolean(post.contentWarning?.enabled) &&
-    revealedSlug !== slug;
+        Boolean(post.contentWarning?.enabled) &&
+        !isRevealed(post.id);
 
     /*Bloque que renderiza las imagenes */
     const hasCover = Boolean(
@@ -83,7 +88,7 @@ function ArticlePage() {
                         </span>
                     </h1>
 
-                    <p className="mt-5 text- text-gray-500 dark:text-[#AAA9A3]">
+                    <p className="mt-5 text-sm text-gray-500 dark:text-[#AAA9A3]">
                         {formatDate(post.createdAt)} · {formatTime(post.createdAt)}
                     </p>
                 </header>
@@ -92,7 +97,7 @@ function ArticlePage() {
                     <div className="mt-8 rounded-lg border border-gray-200 bg-gray-50 dark:border-[#39372F] dark:bg-[#151615]">
                         <ContentWarning
                             warning={post.contentWarning}
-                            onReveal={() => setRevealedSlug(slug)}
+                            onReveal={() => revealPost(post.id)}
                         />
                     </div>
                 ) : (
@@ -166,7 +171,7 @@ function ArticlePage() {
                     <div className="mt-6 flex justify-end">
                         <button
                             type="button"
-                            onClick={() => setRevealedSlug(null)}
+                            onClick={() => hidePost(post.id)}
                             className="cursor-pointer text-xs text-gray-500 transition-colors duration-200 hover:text-[#8B6A32] dark:text-[#AAA9A3] dark:hover:text-[#DDBC7C]"
                         >
                             Ocultar contenido

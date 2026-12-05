@@ -5,11 +5,14 @@ import './index.css';
 import App from './App.jsx';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/dm-sans';
+import ContentWarningProvider from './context/ContentWarningProvider.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <BrowserRouter>
-            <App />
+            <ContentWarningProvider>
+                <App />
+            </ContentWarningProvider>
         </BrowserRouter>
     </StrictMode>
 );
