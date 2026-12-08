@@ -12,12 +12,16 @@ function YouTubeCover({ src, title, layout = 'banner' }) {
         return null;
     }
 
+    const layoutClasses = {
+        side: 'aspect-[9/16] rounded sm:w-[28%] sm:shrink-0',
+        banner: 'aspect-video',
+        portrait: 'mx-auto aspect-[9/16] max-w-[337.5px]',
+    };
+
     return (
         <div
             className={`relative z-20 w-full overflow-hidden bg-black ${
-                layout === 'side'
-                    ? 'aspect-[9/16] rounded sm:w-[28%] sm:shrink-0'
-                    : 'aspect-video'
+                layoutClasses[layout] || layoutClasses.banner
             }`}
         >
             {isPlaying ? (
@@ -26,7 +30,6 @@ function YouTubeCover({ src, title, layout = 'banner' }) {
                     title={title || 'Video de YouTube'}
                     className="h-full w-full"
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                    allowFullScreen
                 />
             ) : (
                 <button

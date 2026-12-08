@@ -35,7 +35,6 @@ function App() {
         <main className="min-w-0">
             <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/" element={<HomePage />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<ArticlePage />} />
                 <Route path='/quocks' element={<QuockPage  />} />

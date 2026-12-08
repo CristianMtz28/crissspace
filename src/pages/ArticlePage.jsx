@@ -9,6 +9,8 @@ import { categories as categoryList } from '../data/categories';
 import { slugify } from '../utils/slugify';
 import useContentWarning from '../hooks/useContentWarning';
 import ContentWarning from '../components/posts/ContentWarning';
+import ShareButtons from '../components/posts/ShareButtons';
+import VideoPlayer from '../components/posts/VideoPlayer';
 
 function ArticlePage() {
     const { slug } = useParams();
@@ -60,13 +62,9 @@ function ArticleContent({ post }) {
 
             {/*Renderización de videos almacenados */}
             {hasCover && post.cover.type === 'video' && (
-                <video
+                <VideoPlayer
                     src={post.cover.src}
                     poster={post.cover.poster}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    className="max-h-[600px] w-full bg-black object-contain"
                 />
             )}
 
@@ -75,7 +73,11 @@ function ArticleContent({ post }) {
                 <YouTubeCover
                     src={post.cover.src}
                     title={post.title}
-                    layout="banner"
+                    layout={
+                        post.cover.orientation === 'vertical'
+                            ? 'portrait'
+                            : 'banner'
+                    }
                 />
             )}
 
@@ -165,6 +167,13 @@ function ArticleContent({ post }) {
                         </div>
 
                     </footer>
+                )}
+
+                {!isContentHidden && (
+                    <ShareButtons
+                        title={post.title}
+                        slug={post.slug}
+                    />
                 )}
 
                 {post.contentWarning?.enabled && !isContentHidden && (

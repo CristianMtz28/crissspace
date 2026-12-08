@@ -1,5 +1,3 @@
-import { SiPlaystation } from 'react-icons/si';
-import { TbBallFootball } from 'react-icons/tb';
 import { NavLink } from 'react-router-dom';
 import { categories } from '../data/categories';
 
@@ -8,11 +6,6 @@ import {
     FileText,
     MessageCircle,
     BriefcaseBusiness,
-    CodeXml,
-    AudioWaveform,
-    Clapperboard,
-    BookOpen,
-    Plane,
 } from 'lucide-react';
 
 function Sidebar() {
@@ -20,16 +13,6 @@ function Sidebar() {
         { label: 'Inicio', path: '/', icon: House },
         { label: 'Blog', path: '/blog', icon: FileText },
         { label: 'Quocks', path: '/quocks', icon: MessageCircle },
-    ];
-
-    const topicItems = [
-        { label: 'Cine y series', path: '/cine-series', icon: Clapperboard },
-        { label: 'Fútbol', path: '/futbol', icon: TbBallFootball },
-        { label: 'Música', path: '/musica', icon: AudioWaveform },
-        { label: 'Videojuegos', path: '/videojuegos', icon: SiPlaystation, iconSize: 23 },
-        { label: 'Cómics', path: '/comics', icon: BookOpen },
-        { label: 'Viajes', path: '/viajes', icon: Plane },
-        { label: 'Programación', path: '/programacion', icon: CodeXml },
     ];
 
     return (
@@ -71,34 +54,25 @@ function Sidebar() {
             </h2>
 
             <nav className="flex flex-col gap-1">
-                {topicItems.map((item) => {
-                    const Icon = item.icon;
-
-                    const categoryData = categories.find(
-                        (category) => category.path === item.path
-                    );
+                {categories.map((category) => {
+                    const Icon = category.icon;
 
                     return (
-                        
                         <NavLink
-                            key={item.path}
-                            to={item.path}
+                            key={category.path}
+                            to={category.path}
                             end
                             className={({ isActive }) =>
                                 `flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-colors ${
                                     isActive
-                                        ? `font-semibold ${
-                                            categoryData?.colorClass ??
-                                            'bg-gray-900 text-white dark:bg-[#29271F] dark:text-[#DDBC7C]'
-                                        }`
+                                        ? `font-semibold ${category.colorClass}`
                                         : 'hover:bg-gray-200 dark:hover:bg-[#29271F]'
                                 }`
                             }
                         >
-                            <Icon size={item.iconSize || 18} />
-                            <span>{item.label}</span>
+                            <Icon size={category.iconSize || 18} />
+                            <span>{category.name}</span>
                         </NavLink>
-
                     );
                 })}
             </nav>

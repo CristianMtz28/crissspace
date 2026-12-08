@@ -1,11 +1,12 @@
-
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { posts } from '../data/posts';
+import { slugify } from '../utils/slugify';
 
 const pageTitles = {
     '/': 'Home',
     '/blog': 'Blog',
-    '/quotes': 'Quotes',
+    '/quocks': 'Quocks',
     '/wishlist': 'Wishlist',
     '/cine-series': 'Cine y series',
     '/futbol': 'Fútbol',
@@ -21,7 +22,28 @@ function PageTitle() {
     const { pathname } = useLocation();
 
     useEffect(() => {
-        const title = pageTitles[pathname] || 'CrissSpace';
+        let title = pageTitles[pathname] || 'CrissSpace';
+
+        if (pathname.startsWith('/blog/')) {
+            const slug = pathname.split('/')[2];
+
+            const post = posts.find(
+                (post) => post.type === 'article' && post.slug === slug
+            );
+
+            title = post ? post.title : 'Artículo no encontrado';
+
+        } else if (pathname.startsWith('/tag/')) {
+            const tagSlug = pathname.split('/')[2];
+
+            const tag = posts
+                .flatMap((post) => post.tags || [])
+                .find((tag) => slugify(tag) === tagSlug);
+
+            title = tag
+                ? `#${tag.replace(/\s+/g, '')}`
+                : `#${tagSlug}`;
+        }
 
         document.title = `${title} - Cristian Martínez`;
     }, [pathname]);

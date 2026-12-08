@@ -12,7 +12,7 @@ export const posts = [
             tags: ['CrissSpace', 'React'],
             cover: {
                 type: 'video',
-                src: '/posts/vertical-cover.mov',
+                src: '/posts/vertical-cover.mp4',
                 layout: 'side',
                 showInFeed: true,
                 showInArticle: false,
@@ -32,6 +32,7 @@ export const posts = [
                 type: 'youtube',
                 src: 'https://www.youtube.com/shorts/cFN4aiGhR2M',
                 layout: 'side',
+                orientation: 'vertical',
                 showInFeed: true,
                 showInArticle: false,
             },
@@ -51,7 +52,23 @@ export const posts = [
 
             A diferencia de otros superhéroes, Bruce Wayne no posee poderes sobrenaturales. Su fortaleza nace de su disciplina, inteligencia y determinación.
 
-            Lo que más admiro del personaje es su capacidad de transformar el dolor en un propósito y continuar luchando incluso cuando todo parece estar en su contra.`,
+            Lo que más admiro del personaje es su capacidad de transformar el dolor en un propósito y continuar luchando incluso cuando todo parece estar en su contra.
+            
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor, velit ut egestas interdum, eros nulla eleifend nibh, in lacinia tortor augue id est. Integer ornare lectus ante, eu sodales tellus malesuada eget. Nulla maximus, turpis a feugiat rhoncus, lectus ex eleifend massa, in accumsan purus nisi in orci. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Integer id viverra magna. Curabitur nisl velit, sollicitudin id ornare et, faucibus non lorem. Aenean a sagittis ante, a commodo tellus. Nullam vitae vulputate turpis.
+
+            Donec gravida tempor erat in dignissim. Sed sodales posuere urna, a lacinia dui malesuada id. Pellentesque rhoncus sodales turpis vel vestibulum. Nunc mollis diam ac tellus tempor, vel fermentum nunc venenatis. Praesent placerat euismod ipsum, nec varius odio viverra mattis. Fusce tincidunt, sapien ut volutpat accumsan, turpis tortor mattis lorem, et pharetra neque libero sit amet nibh. In efficitur pretium dui sit amet lacinia. Duis scelerisque mi nibh, sit amet fringilla dolor tempus in. Morbi sit amet vulputate massa. Donec et mauris et tortor fermentum placerat eu sed nulla. Etiam sodales lorem eget sem posuere condimentum. Integer nunc odio, viverra in ligula in, rhoncus convallis mi. Curabitur ultrices leo eu augue pharetra dignissim.
+
+            Phasellus posuere nisi eget dolor hendrerit, quis ornare tellus fermentum. Praesent sed est dolor. Fusce molestie nibh quis risus lobortis, nec venenatis diam malesuada. Aenean in volutpat mauris. Curabitur tempor purus vitae dolor commodo feugiat at vitae est. Interdum et malesuada fames ac ante ipsum primis in faucibus. Ut efficitur mauris a velit auctor, id molestie libero rhoncus. Proin quis mattis neque. Sed feugiat tortor risus, non dapibus magna congue id. Suspendisse semper vestibulum risus sed lobortis. Curabitur at leo ac velit sodales ultricies. Mauris scelerisque consequat enim, sed venenatis mi euismod ac. Phasellus sit amet efficitur nibh. Praesent vestibulum facilisis dui. In vel nunc malesuada, mollis risus in, ullamcorper ex. Aenean eu ipsum maximus, sagittis metus nec, vehicula ipsum.
+
+            In orci velit, consequat ac hendrerit ac, mattis quis tellus. Donec rhoncus facilisis ultrices. Cras libero lectus, fermentum vitae sem bibendum, lacinia scelerisque tellus. In sed nibh sem. Mauris eu tortor nec lectus interdum tincidunt at tincidunt nunc. Pellentesque tincidunt massa quis blandit dignissim. Sed feugiat vestibulum dapibus. Praesent dapibus consectetur enim, id congue nisi efficitur eu. Quisque id blandit enim, tempus suscipit eros.
+
+            Vestibulum ultricies purus lorem, a consequat turpis tristique at. Sed lobortis consectetur nunc, quis placerat ante vulputate vitae. Mauris posuere lorem eget lacus molestie, et luctus eros tristique. Ut tempus erat vel tortor accumsan gravida. Vestibulum vel molestie ipsum, non consequat dui. Sed sed nunc ante. Mauris in massa vitae turpis aliquam semper quis quis dui. Aliquam sagittis orci eu mi lacinia ultrices.
+
+            Suspendisse malesuada nunc orci, pulvinar euismod quam tempor ut. Sed convallis mauris non libero tincidunt, ac vehicula tortor ullamcorper. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nunc ut ullamcorper lectus, tempor ultrices lacus. Nulla facilisi. Nam arcu augue, pulvinar in condimentum sed, dapibus et nisl. Pellentesque consectetur mi sit amet eros imperdiet, sit amet tempus elit facilisis. Ut eleifend tincidunt massa id auctor. Vestibulum convallis auctor ex ut faucibus. Nam vel nunc risus. Aliquam sagittis leo quam. Nullam vel velit accumsan odio molestie posuere vitae a felis. Phasellus erat enim, porttitor ut tortor a, lobortis varius nisl.
+
+            Aenean ut fermentum libero. Aliquam sed dolor ante. Pellentesque porttitor odio mauris, sit amet interdum leo tristique quis. Phasellus non faucibus orci, quis tincidunt odio. Aliquam facilisis mi a diam iaculis rutrum. Nunc porttitor nulla ex, quis sodales orci interdum vel. Ut porta, magna ut efficitur consequat, ligula felis consequat leo, id finibus odio nibh eu ante.
+
+            `,
             author: 'Cristian Martínez',
             createdAt: '2026-01-07T15:12:00-06:00',
             categories: ['Cómics', 'Cine y series', 'Videojuegos'],
