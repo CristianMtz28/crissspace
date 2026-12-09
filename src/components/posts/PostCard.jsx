@@ -111,7 +111,7 @@ function PostCard({
                 <img
                     src={cover.src}
                     alt={`Portada de ${title}`}
-                    className="aspect-[3/4] w-full rounded object-cover sm:w-[28%] sm:shrink-0"
+                    className="aspect-[4/3] w-full max-h-[320px] rounded object-cover object-center sm:aspect-[3/4] sm:max-h-none sm:w-[28%] sm:shrink-0"
                 />
             )}
 
@@ -125,7 +125,11 @@ function PostCard({
             )}
 
             
-            <div className="min-w-0 flex-1 p-5">
+            <div
+                className={`min-w-0 flex-1 ${
+                    isSideCover ? 'p-0 sm:p-5' : 'p-4 sm:p-5'
+                }`}
+            >
 
                 {type === 'quock' && (
                     <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-[#8B6A32] dark:text-[#DDBC7C]">

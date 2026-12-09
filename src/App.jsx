@@ -24,8 +24,8 @@ function App() {
         <div className="sticky top-0 z-50">
             <Header isDark={isDark} setIsDark={setIsDark} />
         </div>
-        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-[280px_minmax(0,1fr)_340px] gap-6 px-4 py-6">
-        <div className="relative">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-6 px-4 py-6 lg:grid-cols-[280px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)_340px]">
+        <div className="relative hidden lg:block">
             <div className="fixed top-[81px] w-[280px]">
                 <Sidebar />
             </div>
@@ -80,7 +80,7 @@ function App() {
             </Routes>
         </main>
 
-            <div className="relative min-w-0">
+            <div className="relative hidden min-w-0 xl:block">
                 <RightSidebar />
             </div>
         </div>
