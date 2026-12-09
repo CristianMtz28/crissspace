@@ -86,7 +86,35 @@ export const posts = [
             id: 4,
             title: 'Acapulco, te amo mucho!',
             slug: 'acapulco-te-amo-mucho',
-            content: 'Quiero mejorar y prácticar lo que he aprendido de React',
+            content: [
+                {
+                    type: 'paragraph',
+                    text: 'Acapulco es uno de esos lugares a los que siempre quiero regresar. Hay algo especial en sus playas, sus atardeceres y la tranquilidad de estar frente al mar.',
+                },
+                {
+                    type: 'image',
+                    src: '/posts/acapulco-cover.jpeg',
+                    alt: 'Fotografía de Acapulco, Guerrero',
+                    caption: 'Acapulco, Guerrero, México.',
+                },
+                {
+                    type: 'paragraph',
+                    text: 'Cada visita es una oportunidad para desconectarme de la rutina, disfrutar el momento y crear nuevos recuerdos.',
+                },
+                {
+                    type: 'paragraph',
+                    text: 'Sin duda, Acapulco siempre tendrá un lugar especial en mi corazón.',
+                },
+                {
+                    type: 'image',
+                    src: '/posts/batman-cover.jpg',
+                    alt: 'Batman',
+                },
+                {
+                    type: 'paragraph',
+                    text: 'Este párrafo es una prueba de contenido después de una segunda imagen.',
+                },
+            ],
             author: 'Cristian Martínez',
             createdAt: '2026-05-26T12:11:00-06:00',
             categories: ['Viajes'],

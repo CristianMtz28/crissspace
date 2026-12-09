@@ -1,4 +1,4 @@
-/*Obteniendo excerpts de los artículos para colocar en los postcards */
+/* Obteniendo excerpts de los artículos para colocar en los postcards */
 
 export function getExcerpt(post, maxLength = 220) {
     if (post.type === 'quock') {
@@ -9,9 +9,16 @@ export function getExcerpt(post, maxLength = 220) {
         return post.excerpt;
     }
 
-    if (post.content.length <= maxLength) {
-        return post.content;
+    const content = Array.isArray(post.content)
+        ? post.content
+            .filter((block) => block.type === 'paragraph')
+            .map((block) => block.text)
+            .join(' ')
+        : post.content;
+
+    if (content.length <= maxLength) {
+        return content;
     }
 
-    return post.content.slice(0, maxLength).trimEnd() + '…';
+    return content.slice(0, maxLength).trimEnd() + '…';
 }

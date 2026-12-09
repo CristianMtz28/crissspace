@@ -11,6 +11,8 @@ import useContentWarning from '../hooks/useContentWarning';
 import ContentWarning from '../components/posts/ContentWarning';
 import ShareButtons from '../components/posts/ShareButtons';
 import VideoPlayer from '../components/posts/VideoPlayer';
+import ImageLightbox from '../components/posts/ImageLightbox';
+import ArticleBody from '../components/posts/ArticleBody';
 
 function ArticlePage() {
     const { slug } = useParams();
@@ -51,9 +53,9 @@ function ArticleContent({ post }) {
     return (
         <article className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#39372F] dark:bg-[#1C1D1C]">
 
-            {/*Renderización de la portada en */}
+            {/* Renderización de la portada de imagen */}
             {hasCover && post.cover.type === 'image' && (
-                <img
+                <ImageLightbox
                     src={post.cover.src}
                     alt={`Portada de ${post.title}`}
                     className="max-h-[600px] w-full object-contain"
@@ -103,9 +105,7 @@ function ArticleContent({ post }) {
                         />
                     </div>
                 ) : (
-                    <div className="font-body mt-8 whitespace-pre-wrap text-base leading-relaxed text-gray-800 dark:text-gray-200">
-                        {post.content.split('\n').map((line) => line.trim()).join('\n')}
-                    </div>
+                    <ArticleBody content={post.content} />
                 )}
 
                 {hasLabels && (
