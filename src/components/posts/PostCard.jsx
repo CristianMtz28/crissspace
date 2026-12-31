@@ -9,6 +9,7 @@ function PostCard({
     postId,
     title,
     content,
+    mobileContent = content,
     slug,
     date,
     time,
@@ -30,6 +31,10 @@ function PostCard({
     const isSideCover =
     hasCover &&
     cover.layout === 'side';
+
+    const isSideVideo =
+    isSideCover &&
+    (cover.type === 'video' || cover.type === 'youtube');
 
     const hasLabels =
     (showCategories && categories.length > 0) ||
@@ -70,9 +75,11 @@ function PostCard({
     return (
         <article
             className={`relative overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#39372F] dark:bg-[#1C1D1C] ${
-                isSideCover
-                    ? 'flex flex-col gap-4 p-4 sm:flex-row sm:items-center'
-                    : ''
+                isSideVideo
+                    ? 'grid grid-cols-1 p-4 sm:flex sm:gap-4 sm:items-center'
+                    : isSideCover
+                        ? 'flex flex-col gap-4 p-4 sm:flex-row sm:items-center'
+                        : ''
             } ${
                 type === 'article'
                     ? 'post-card-interactive cursor-pointer'
@@ -99,7 +106,7 @@ function PostCard({
                     preload="metadata"
                     className={`relative z-20 w-full bg-black object-contain ${
                         isSideCover
-                            ? 'aspect-[9/16] rounded sm:w-[28%] sm:shrink-0'
+                            ? 'order-3 mt-4 h-auto rounded sm:order-none sm:mt-0 sm:aspect-[9/16] sm:w-[28%] sm:shrink-0'
                             : 'aspect-video'
                     }`}
                 />
@@ -111,7 +118,7 @@ function PostCard({
                 <img
                     src={cover.src}
                     alt={`Portada de ${title}`}
-                    className="aspect-[4/3] w-full max-h-[320px] rounded object-cover object-center sm:aspect-[3/4] sm:max-h-none sm:w-[28%] sm:shrink-0"
+                    className="hidden rounded sm:block sm:aspect-[3/4] sm:w-[28%] sm:shrink-0 sm:object-cover"
                 />
             )}
 
@@ -127,7 +134,11 @@ function PostCard({
             
             <div
                 className={`min-w-0 flex-1 ${
-                    isSideCover ? 'p-0 sm:p-5' : 'p-4 sm:p-5'
+                    isSideVideo
+                        ? 'contents sm:block sm:p-5'
+                        : isSideCover
+                            ? 'p-0 sm:p-5'
+                            : 'p-4 sm:p-5'
                 }`}
             >
 
@@ -141,7 +152,9 @@ function PostCard({
                 )}
 
                 {type === 'article' && title && (
-                    <h2 className="text-2xl font-bold leading-tight tracking-tight">
+                    <h2 className={`text-2xl font-bold leading-tight tracking-tight ${
+                        isSideVideo ? 'order-1' : ''
+                    }`}>
                         <Link
                             to={`/blog/${slug}`}
                             className="after:absolute after:inset-0 after:z-10"
@@ -154,20 +167,43 @@ function PostCard({
                 )}
 
                 <p
-                    className={
+                    className={`${
                         type === 'quock'
                             ? 'font-body text-base leading-relaxed text-gray-800 dark:text-gray-100 whitespace-pre-wrap'
                             : 'font-body mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300 text-justify'
-                    }
+                    } ${isSideVideo ? 'order-2' : ''}`}
                 >
-                    {content}
+                    {type === 'quock' ? (
+                        content
+                    ) : (
+                        <>
+                            <span className="sm:hidden">
+                                {mobileContent}
+                            </span>
+
+                            <span className="hidden sm:inline">
+                                {content}
+                            </span>
+                        </>
+                    )}
                 </p>
+
+                {/* Portada vertical para dispositivos móviles */}
+                {isSideCover && cover.type === 'image' && (
+                    <img
+                        src={cover.src}
+                        alt={`Portada de ${title}`}
+                        className="mt-4 h-auto w-full rounded object-contain sm:hidden"
+                    />
+                )}
+
 
                 
                 
-                
                 {hasLabels && (
-                    <div className="mt-3 flex flex-col gap-2">
+                    <div className={`flex flex-col gap-2 ${
+                        isSideVideo ? 'order-4 mt-5 sm:mt-3' : 'mt-3'
+                    }`}>
 
                         {showCategories && categories.length > 0 && (
                             <div className="flex flex-wrap items-center gap-2">
@@ -219,7 +255,9 @@ function PostCard({
                     </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                <div className={`mt-4 flex flex-wrap items-center justify-between gap-2 ${
+                    isSideVideo ? 'order-5' : ''
+                }`}>
 
                     <p className="text-xs text-gray-500 dark:text-[#AAA9A3]">
                         {date} · {time}

@@ -4,7 +4,7 @@ import ImageLightbox from './ImageLightbox';
 
 function ArticleBody({ content }) {
     const bodyClass =
-        'font-body mt-8 text-base leading-relaxed text-gray-800 dark:text-gray-200';
+        'font-body mt-8 text-base leading-relaxed text-justify text-gray-800 dark:text-gray-200';
 
     /* Compatibilidad con contenido tradicional */
     if (typeof content === 'string') {

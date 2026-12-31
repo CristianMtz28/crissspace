@@ -18,6 +18,7 @@ function PostFeed({ posts, showCategories = true }) {
                     title={post.title}
                     slug={post.slug}
                     content={getExcerpt(post)}
+                    mobileContent={getExcerpt(post, 160, true, '...')}
                     author={post.author}
                     date={formatDate(post.createdAt)}
                     time={formatTime(post.createdAt)}

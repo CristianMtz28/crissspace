@@ -83,10 +83,10 @@ function ArticleContent({ post }) {
                 />
             )}
 
-            <div className="px-8 py-8">
+            <div className="px-4 py-6 sm:px-8 sm:py-8">
 
                 <header>
-                    <h1 className="text-4xl font-bold leading-tight tracking-tight">
+                    <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                         <span className="post-title-highlight article-title-highlight">
                             {post.title}
                         </span>

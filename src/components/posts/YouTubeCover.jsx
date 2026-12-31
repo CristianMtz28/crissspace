@@ -13,7 +13,7 @@ function YouTubeCover({ src, title, layout = 'banner' }) {
     }
 
     const layoutClasses = {
-        side: 'aspect-[9/16] rounded sm:w-[28%] sm:shrink-0',
+        side: 'order-3 mt-4 aspect-[9/16] rounded sm:order-none sm:mt-0 sm:w-[28%] sm:shrink-0',
         banner: 'aspect-video',
         portrait: 'mx-auto aspect-[9/16] max-w-[337.5px]',
     };
