@@ -66,7 +66,7 @@ function Sidebar() {
                                 `flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] transition-colors ${
                                     isActive
                                         ? `font-semibold ${category.colorClass}`
-                                        : 'hover:bg-gray-200 dark:hover:bg-[#29271F]'
+                                        : category.hoverClass
                                 }`
                             }
                         >
