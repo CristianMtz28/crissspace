@@ -1,3 +1,4 @@
+
 import { Link } from 'react-router-dom';
 import { categories as categoryList } from '../../data/categories';
 import { slugify } from '../../utils/slugify';
@@ -29,48 +30,48 @@ function PostCard({
     const hasCover = Boolean(cover?.src && cover?.showInFeed);
 
     const isSideCover =
-    hasCover &&
-    cover.layout === 'side';
+        hasCover &&
+        cover.layout === 'side';
 
     const isSideVideo =
-    isSideCover &&
-    (cover.type === 'video' || cover.type === 'youtube');
+        isSideCover &&
+        (cover.type === 'video' || cover.type === 'youtube');
 
     const hasLabels =
-    (showCategories && categories.length > 0) ||
-    tags.length > 0;
+        (showCategories && categories.length > 0) ||
+        tags.length > 0;
 
-    /*Esto entra aquí antes del return para que antes de renderizar el post valide si esta bloqueado o no*/
-        if (isContentHidden) {
+    /* Validar si el contenido está bloqueado antes de renderizar el post */
+    if (isContentHidden) {
         return (
-                <article className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#39372F] dark:bg-[#1C1D1C]">
+            <article className="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-[#39372F] dark:bg-[#1C1D1C]">
 
-                    {type === 'article' && title && (
-                        <h2 className="px-5 pt-5 text-2xl font-bold leading-tight tracking-tight">
-                            {title}
-                        </h2>
-                    )}
+                {type === 'article' && title && (
+                    <h2 className="px-5 pt-5 text-2xl font-bold leading-tight tracking-tight">
+                        {title}
+                    </h2>
+                )}
 
-                    <div
-                        className={
-                            type === 'article'
-                                ? 'mx-5 my-4 rounded-lg border border-gray-200 bg-gray-50 dark:border-[#39372F] dark:bg-[#151615]'
-                                : ''
-                        }
-                    >
-                        <ContentWarning
-                            warning={contentWarning}
-                            onReveal={() => revealPost(postId)}
-                        />
-                    </div>
+                <div
+                    className={
+                        type === 'article'
+                            ? 'mx-5 my-4 rounded-lg border border-gray-200 bg-gray-50 dark:border-[#39372F] dark:bg-[#151615]'
+                            : ''
+                    }
+                >
+                    <ContentWarning
+                        warning={contentWarning}
+                        onReveal={() => revealPost(postId)}
+                    />
+                </div>
 
-                    <p className="px-5 pb-5 text-xs text-gray-500 dark:text-[#AAA9A3]">
-                        {date} · {time}
-                    </p>
+                <p className="px-5 pb-5 text-xs text-gray-500 dark:text-[#AAA9A3]">
+                    {date} · {time}
+                </p>
 
-                </article>
-            );
-        }
+            </article>
+        );
+    }
 
     return (
         <article
@@ -87,7 +88,7 @@ function PostCard({
             }`}
         >
 
-            {/*Este código renderiza la portada horizontal */}
+            {/* Portada horizontal */}
             {hasCover && cover.type === 'image' && cover.layout === 'banner' && (
                 <img
                     src={cover.src}
@@ -96,7 +97,7 @@ function PostCard({
                 />
             )}
 
-            {/*Este código renderiza los videos .mp4 */}
+            {/* Videos MP4 */}
             {hasCover && cover.type === 'video' && (
                 <video
                     src={cover.src}
@@ -106,14 +107,13 @@ function PostCard({
                     preload="metadata"
                     className={`relative z-20 w-full bg-black object-contain ${
                         isSideCover
-                            ? 'order-3 mt-4 h-auto rounded sm:order-none sm:mt-0 sm:aspect-[9/16] sm:w-[28%] sm:shrink-0'
+                            ? 'order-2 mt-5 h-auto rounded sm:order-none sm:mt-0 sm:aspect-[9/16] sm:w-[28%] sm:shrink-0'
                             : 'aspect-video'
                     }`}
                 />
             )}
 
-
-            {/*Este código renderiza la portada vertical de lado izquierdo */}
+            {/* Portada vertical para escritorio */}
             {isSideCover && cover.type === 'image' && (
                 <img
                     src={cover.src}
@@ -122,7 +122,7 @@ function PostCard({
                 />
             )}
 
-            {/*Este código renderiza el video desde YouTube para colocarlo como cover de un post */}
+            {/* Portada de YouTube */}
             {hasCover && cover.type === 'youtube' && (
                 <YouTubeCover
                     src={cover.src}
@@ -131,7 +131,6 @@ function PostCard({
                 />
             )}
 
-            
             <div
                 className={`min-w-0 flex-1 ${
                     isSideVideo
@@ -142,15 +141,20 @@ function PostCard({
                 }`}
             >
 
+                {/* Identificador de Quock */}
                 {type === 'quock' && (
                     <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-widest text-[#8B6A32] dark:text-[#DDBC7C]">
-                        <span className="font-serif text-2xl leading-none" aria-hidden="true">
+                        <span
+                            className="font-serif text-2xl leading-none"
+                            aria-hidden="true"
+                        >
                             “
                         </span>
                         <span>QUOCK</span>
                     </div>
                 )}
 
+                {/* Título del artículo */}
                 {type === 'article' && title && (
                     <h2 className={`text-2xl font-bold leading-tight tracking-tight ${
                         isSideVideo ? 'order-1' : ''
@@ -166,12 +170,22 @@ function PostCard({
                     </h2>
                 )}
 
+                {/* Portada vertical para dispositivos móviles */}
+                {isSideCover && cover.type === 'image' && (
+                    <img
+                        src={cover.src}
+                        alt={`Portada de ${title}`}
+                        className="mt-5 h-auto w-full rounded object-contain sm:hidden"
+                    />
+                )}
+
+                {/* Contenido o excerpt de la publicación */}
                 <p
                     className={`${
                         type === 'quock'
                             ? 'font-body text-base leading-relaxed text-gray-800 dark:text-gray-100 whitespace-pre-wrap'
-                            : 'font-body mt-3 text-sm leading-relaxed text-gray-600 dark:text-gray-300 text-justify'
-                    } ${isSideVideo ? 'order-2' : ''}`}
+                            : 'font-body text-sm leading-relaxed text-gray-600 dark:text-gray-300 text-justify'
+                    } ${type !== 'quock' ? (isSideCover ? 'mt-5 sm:mt-3' : 'mt-3') : ''} ${isSideVideo ? 'order-3' : ''}`}
                 >
                     {type === 'quock' ? (
                         content
@@ -188,18 +202,7 @@ function PostCard({
                     )}
                 </p>
 
-                {/* Portada vertical para dispositivos móviles */}
-                {isSideCover && cover.type === 'image' && (
-                    <img
-                        src={cover.src}
-                        alt={`Portada de ${title}`}
-                        className="mt-4 h-auto w-full rounded object-contain sm:hidden"
-                    />
-                )}
-
-
-                
-                
+                {/* Categorías y hashtags */}
                 {hasLabels && (
                     <div className={`flex flex-col gap-2 ${
                         isSideVideo ? 'order-4 mt-5 sm:mt-3' : 'mt-3'
@@ -255,6 +258,7 @@ function PostCard({
                     </div>
                 )}
 
+                {/* Fecha, hora y opción para ocultar contenido */}
                 <div className={`mt-4 flex flex-wrap items-center justify-between gap-2 ${
                     isSideVideo ? 'order-5' : ''
                 }`}>
@@ -274,9 +278,6 @@ function PostCard({
                     )}
 
                 </div>
-
-
-
 
             </div>
 
